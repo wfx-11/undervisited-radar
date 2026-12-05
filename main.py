@@ -8,7 +8,7 @@ Model (simple, deterministic, stdlib only):
   * Only games with under 25,000 total visits are eligible.
   * For each eligible game, fit a log-linear trend to its daily visits and
     project its next 30 days: recent level x damped exponential growth.
-    - The fitted slope is halved (growth decays) and capped at 12%/day.
+    - The fitted slope is scaled to 70% (growth decays) and capped at 12%/day.
     - A ragged history (R^2 < 0.5, i.e. a one-day spike) gets no growth and
       a halved base level: spikes fade, steady growers keep growing.
     - If the game's peak was more than 3 days ago, growth is treated as
@@ -31,7 +31,7 @@ import os
 import sys
 
 # Tuned constants (fit on the kit's 12 public practice snapshots).
-SLOPE_SHRINK = 0.5      # fitted growth decays: use half the observed slope
+SLOPE_SHRINK = 0.7      # fitted growth decays: credit 70% of the observed slope
 SLOPE_CAP = 0.12         # max daily growth credited, per day
 R2_FLOOR = 0.5           # below this the history is too ragged to trust
 PEAK_AGE_MAX = 3         # growth is over if the peak is older than this
